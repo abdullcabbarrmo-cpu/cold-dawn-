@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold Dawn — 1945 Dünya Stratejisi</title>
+<style>
+:root{
+  --bg:#101820;--panel:#182630;--panel2:#20323e;--line:#304653;
+  --text:#edf3f5;--muted:#9db0ba;--accent:#e6b85c;--blue:#5ca7d5;
+  --green:#62bd8c;--red:#e27676;--purple:#a995df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0c141b,#14232d 55%,#101820);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#111d26}
+.brand{display:flex;align-items:center;gap:12px}.emblem{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#1b252b;display:grid;place-items:center;font-weight:900;font-size:22px}
+h1{font-size:20px;margin:0;letter-spacing:.3px}.sub{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:22px auto;padding:0 16px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.date{color:var(--accent);font-weight:700}.pill{border:1px solid var(--line);background:#172630;border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.25fr .85fr;gap:16px}
+.panel{background:rgba(24,38,48,.96);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 10px 28px #0002}
+.panel h2{font-size:16px;margin:0 0 13px}.panel h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--panel2);border:1px solid #2c424e;border-radius:9px;padding:11px}
+.stat .label{font-size:11px;color:var(--muted)}.stat .value{font-size:21px;font-weight:750;margin:2px 0}.stat .change{font-size:11px;color:var(--muted)}
+.good{color:var(--green)!important}.bad{color:var(--red)!important}
+.bar{height:6px;background:#0e1920;border-radius:10px;overflow:hidden;margin-top:7px}.fill{height:100%;background:var(--blue);border-radius:10px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+button{border:1px solid #46616e;background:#263d49;color:var(--text);border-radius:8px;padding:9px 12px;font:inherit;cursor:pointer}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);border-color:var(--accent);color:#20272a;font-weight:750}
+.policy{border:1px solid var(--line);border-radius:9px;padding:12px;margin:9px 0;background:#1b2b35}
+.policy-title{display:flex;justify-content:space-between;gap:10px;font-weight:700}.policy p{font-size:12px;color:var(--muted);margin:6px 0 10px}
+.cost{font-size:11px;color:var(--accent);white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.log{max-height:230px;overflow:auto}.log-entry{padding:9px 0;border-bottom:1px solid #2b3d47;font-size:12px;color:#c7d3d8}.log-entry:last-child{border:0}
+.notice{padding:12px;border-left:3px solid var(--accent);background:#26343b;border-radius:5px;margin-bottom:12px}
+.notice strong{display:block;margin-bottom:3px}.notice p{margin:0;color:#c4d0d5;font-size:13px}
+.footer-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.small{font-size:11px;color:var(--muted)}
+.modal-back{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px}
+.modal{max-width:500px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.modal h2{margin-top:0}.modal p{color:#c2cfd5}
+@media(max-width:760px){.grid,.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{margin-top:14px}.panel{padding:14px}}
+
+/* v0.3 — daktilo / resmî evrak görsel dili */
+:root{--bg:#2b2119;--panel:#f4efdf;--panel2:#e9e2cf;--line:#b8ad98;--text:#211f1a;--muted:#655f54;--accent:#8a3028;--blue:#465e70;--green:#3e694d;--red:#923d35;--purple:#65547b}
+html{background:#2b2119}
+body{color:#211f1a;font-family:"Courier New",Courier,monospace;background:radial-gradient(ellipse at 20% 10%,#5a4030 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#513727 0,transparent 42%),repeating-linear-gradient(3deg,rgba(255,255,255,.018) 0 2px,rgba(0,0,0,.035) 3px 5px),linear-gradient(115deg,#38291f,#211912 55%,#493326);min-height:100vh}
+header{width: min(620px, calc(100% - 36px));max-width:620px;margin:24px auto 0;padding:26px 30px 18px;background:#f4efdf;color:#211f1a;border:1px solid #b7aa91;border-bottom:2px dashed #b8ad98;box-shadow:0 14px 35px #0008}
+.brand{gap:14px}.emblem{border-radius:0;background:transparent;color:#842f28;border:2px solid #842f28;width:48px;height:48px;font-family:"Courier New",monospace;font-size:18px}
+h1{font-family:"Courier New",monospace;font-size:21px;letter-spacing:2px}.sub{color:#655f54;font-family:"Courier New",monospace;letter-spacing:.5px}
+main{width:min(620px, calc(100% - 36px));max-width:620px;margin:0 auto 35px;padding:22px 30px 30px;background:#f4efdf;border:1px solid #b7aa91;border-top:0;box-shadow:0 18px 38px #0009;min-height:1100px}
+.topline{border-bottom:1px solid #a99e89;padding:0 0 13px;margin-bottom:18px}.date{color:#842f28;text-transform:uppercase;letter-spacing:1px}
+.pill{border:1px solid #a99e89;background:#ebe5d6;color:#514b42;border-radius:0;font-size:11px}
+.grid,.columns{grid-template-columns:1fr;gap:13px}
+.panel{background:transparent;color:#211f1a;border:0;border-radius:0;box-shadow:none;padding:13px 0 16px;border-bottom:1px solid #b8ad98}
+.panel h2{font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:1.2px;font-size:15px;padding-bottom:8px;border-bottom:1px solid #9e927d}
+.panel h3{color:#514b42;font-family:"Courier New",monospace;text-transform:uppercase;letter-spacing:.5px}
+.stat{background:#eee8d9;border:1px solid #c7bda9;border-radius:0;padding:10px}.stat .label{color:#625b50;text-transform:uppercase;letter-spacing:.5px}.stat .value{font-family:"Courier New",monospace;color:#211f1a;font-size:19px}.stat .change{color:#625b50}
+.bar{background:#d4cbb8;border-radius:0}.fill{background:#526b78;border-radius:0}
+.policy{background:#f0eadb;border:1px solid #c1b69f;border-left:3px solid #842f28;border-radius:0}.policy-title{font-family:"Courier New",monospace}.policy p{color:#514b42}.cost{color:#842f28}
+button{font-family:"Courier New",monospace;background:#e8e0ce;color:#211f1a;border:1px solid #817663;border-radius:0;box-shadow:2px 2px 0 #c4b9a4}button:hover{filter:contrast(1.08)}
+.primary{background:#842f28;border-color:#842f28;color:#fff8e9;box-shadow:2px 2px 0 #512019}
+.notice{background:#eee7d7;border-left:4px solid #842f28;border-radius:0}.notice p{color:#514b42}
+.log-entry{border-bottom:1px dotted #b8ad98;color:#403b33}.small{color:#655f54}.footer-actions{border-top:1px solid #b8ad98;padding-top:13px}
+.modal-back{background:#1b130edb}.modal{background:#f4efdf;color:#211f1a;border:2px solid #8f826d;border-radius:0;font-family:"Courier New",monospace}.modal p{color:#514b42}
+@media(max-width:760px){header{width:calc(100% - 24px);margin:12px auto 0;padding:20px 17px 15px}main{width:calc(100% - 24px);padding:18px 17px 25px;margin:0 auto 12px;min-height:100vh}.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* v0.3 — kâğıt şeridi %30 daraltıldı */
+header,main{width:min(434px,calc(100% - 36px));max-width:434px}
+@media(max-width:760px){header,main{width:70%;max-width:434px}}
+
+/* v0.4 — resmî evrak tarzında ana menü */
+#startScreen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 0 34px}
+#startScreen header{margin:0 auto 0}
+#startScreen .menu-paper{margin:0 auto;min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.menu-kicker{font-size:10px;letter-spacing:1px;text-align:center;color:#842f28;border-bottom:1px solid #b8ad98;padding-bottom:12px}
+.menu-title{text-align:center;font-size:23px;letter-spacing:2px;margin:34px 0 12px;color:#211f1a}
+.menu-desc{text-align:center;font-size:13px;line-height:1.7;color:#514b42;max-width:310px;margin:0 auto}
+.menu-rule{height:1px;background:#b8ad98;margin:28px 0}
+.menu-buttons{display:flex;flex-direction:column;gap:12px;max-width:270px;width:100%;margin:0 auto}
+.menu-buttons button{width:100%;padding:13px 10px;font-size:12px;letter-spacing:.7px}
+.menu-buttons .menu-start{padding:15px 10px}
+.menu-foot{text-align:center;color:#746c5f;font-size:9px;line-height:1.8;letter-spacing:.6px;margin:32px 0 0}
+.menu-info{font-size:11px;line-height:1.6;color:#514b42;text-align:center;margin-top:14px;min-height:18px}
+
+</style>
+</head>
+<body>
+<div id="startScreen">
+<header>
+ <div class="brand"><div class="emblem">CD</div><div><h1>COLD DAWN</h1><div class="sub">RESMÎ DEVLET KAYITLARI · SİYASİ İDARE SİMÜLASYONU · v0.7</div></div></div>
+</header>
+<main class="menu-paper">
+ <div class="menu-kicker">CUMHURİYET BAŞKANLIĞI · DİJİTAL ARŞİV</div>
+ <h2 class="menu-title">COLD DAWN</h2>
+ <p class="menu-desc">Bir ülkenin yönetimini devral. Ekonomiyi, kamu hizmetlerini ve toplumsal dengeleri şekillendir.</p>
+ <div class="menu-rule"></div>
+ <div class="menu-buttons">
+  <button class="primary menu-start" id="startGame">YENİ OYUN BAŞLAT</button>
+  <button id="howToPlay">NASIL OYNANIR?</button>
+  <button id="aboutGame">SÜRÜM BİLGİSİ</button>
+ </div>
+ <p class="menu-foot">RESMÎ KAYIT NO: NC-2027-001<br>YÖNETİM SİMÜLASYONU · TEK OYUNCULU</p>
+ <div id="menuInfo" class="menu-info" aria-live="polite"></div>
+</main>
+</div>
+
+<style>
+/* v0.6 — 1945 strategic country selection atlas */
+#countryScreen{display:none;min-height:100vh;padding:18px 12px 34px;align-items:center;flex-direction:column;color:#211f1a;font-family:"Courier New",monospace}
+.atlas-paper{width:min(1120px,100%);background:#f1ead7;border:1px solid #a99b7c;box-shadow:0 16px 40px #0009;padding:20px;margin:auto}
+.atlas-head{text-align:center;border-bottom:2px double #8b7c60;padding:3px 0 14px;margin-bottom:14px}
+.atlas-head .eyebrow{font-size:10px;letter-spacing:2px;color:#87352b}.atlas-head h2{font-size:clamp(20px,4vw,30px);letter-spacing:2px;margin:8px 0 4px}.atlas-head p{font-size:11px;color:#5c5548;margin:0}
+.atlas-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.map-frame{background:#e5dcc4;border:1px solid #98896c;padding:8px;box-shadow:inset 0 0 25px #88785833}
+.world-map{display:block;width:100%;height:auto;background:#e8dfc8;border:1px solid #c3b596}
+.land{fill:#b7aa8b;stroke:#7e735e;stroke-width:1.4;stroke-linejoin:round}.land-detail{fill:none;stroke:#8c8068;stroke-width:1;opacity:.7}
+.country-marker{cursor:pointer;outline:none}.country-marker circle{fill:#8c3028;stroke:#f5edd9;stroke-width:2.5}.country-marker text{font: bold 12px "Courier New",monospace;fill:#211f1a;paint-order:stroke;stroke:#f1ead7;stroke-width:3px;stroke-linejoin:round}.country-marker:hover circle,.country-marker.active circle{fill:#d39a35;stroke:#7e2d25;stroke-width:3.5}.country-marker:focus circle{stroke:#172f45;stroke-width:4}
+.map-caption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:9px;color:#5f5749;padding:7px 2px 0;letter-spacing:.4px}
+.atlas-side{border-left:1px solid #b9ad94;padding-left:14px}.atlas-side h3{font-size:13px;border-bottom:1px solid #a99b7c;padding-bottom:8px;margin:0 0 10px}.country-list{display:grid;gap:6px}.country-choice{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:8px 9px;background:#e8e0ce;border:1px solid #a99b7c;box-shadow:none;font-size:11px}.country-choice small{font-size:9px;color:#655d50}.country-choice.active{background:#ead7ad;border:2px solid #87352b;padding:7px 8px}
+.country-detail{margin-top:13px;padding:11px;background:#e9e1cf;border:1px solid #b8aa8e;min-height:125px}.country-detail h4{margin:0 0 7px;color:#87352b;font-size:15px}.country-detail p{font-size:10px;line-height:1.55;margin:5px 0;color:#423d33}.select-country{width:100%;margin-top:10px;padding:11px;font-weight:bold;letter-spacing:.7px}.atlas-back{margin-top:12px;width:100%;font-size:10px}
+@media(max-width:720px){.atlas-paper{padding:12px}.atlas-layout{grid-template-columns:1fr}.atlas-side{border-left:0;border-top:1px solid #b9ad94;padding:12px 0 0}.country-list{grid-template-columns:repeat(2,minmax(0,1fr))}.country-choice{min-width:0}.country-detail{min-height:0}.map-frame{padding:4px}}
+
+#historicalMap{min-height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#e8dfc8;color:#514a3e;position:relative}
+#historicalMap svg{display:block;width:100%;height:auto;max-height:560px;background:#e8dfc8}
+#historicalMap svg path,#historicalMap svg polygon{fill:#b7aa8b;stroke:#776c58;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .12s ease}
+#historicalMap svg path:hover,#historicalMap svg polygon:hover{fill:#d7bd82}
+#historicalMap svg .selected-country{fill:#b85b43!important;stroke:#6f211b!important;stroke-width:1.8!important}
+#historicalMap svg path:focus{outline:none;stroke:#842f28;stroke-width:2}
+.map-loading{padding:40px 12px;text-align:center;font-size:11px;letter-spacing:1px;line-height:1.8}
+.map-error{padding:24px 12px;text-align:center;font-size:11px;line-height:1.8}
+.map-error b{display:block;color:#842f28;margin-bottom:6px}
+</style>
+<div id="countryScreen">
+ <div class="atlas-paper">
+  <div class="atlas-head"><div class="eyebrow">COLD DAWN · STRATEJİK ATLAS · 1945</div><h2>DÜNYA SİYASİ HARİTASI</h2><p>2 EYLÜL 1945 TARİHLİ BAŞLANGIÇ SENARYOSU · BİR ÜLKE SEÇİN</p></div>
+  <div class="atlas-layout">
+   <div class="map-frame">
+    <div id="historicalMap" class="world-map" role="group" aria-label="2 Eylül 1945 tarihli etkileşimli dünya haritası">
+      <div class="map-loading">1945 TARİHLİ DÜNYA SINIRLARI YÜKLENİYOR…</div>
+    </div>
+    <div class="map-caption"><span>PROJEKSİYON: MERCATOR · TARİHSEL SINIR VERİSİ</span><span>● HARİTADAN VEYA LİSTEDEN SEÇ</span></div>
+   </div>
+   <aside class="atlas-side"><h3>OYUNCA YÖNETECEĞİN ÜLKEYİ SEÇ</h3>
+    <div class="country-list" id="countryList"></div>
+    <div class="country-detail" id="countryDetail"><h4>Henüz ülke seçilmedi</h4><p>Haritadaki kırmızı işaretlerden birine veya ülke listesine dokun. Seçtiğin ülkenin 1945 başlangıç koşulları burada gösterilecek.</p></div>
+    <button class="primary select-country" id="confirmCountry" disabled>ÜLKEYİ SEÇ</button>
+    <button class="atlas-back" id="backToMenu">← ANA MENÜYE DÖN</button>
+   </aside>
+  </div>
+ </div>
+</div>
+
+<header style="display:none">
+ <div class="brand"><div class="emblem">CD</div><div><h1>COLD DAWN</h1><div class="sub">RESMÎ DEVLET KAYITLARI · SİYASİ İDARE SİMÜLASYONU · v0.7</div></div></div>
+</header>
+<main style="display:none">
+ <div class="topline"><div><span class="date" id="date">Ocak 2027</span> <span class="pill">Genel seçimlere 36 ay</span></div><div class="pill">Ülke: Yeni Cumhuriyet · Rejim: Parlamenter demokrasi</div></div>
+ <div class="grid">
+  <section class="panel">
+   <h2>Ülkenin durumu</h2>
+   <div class="stats" id="stats"></div>
+   <div style="margin-top:15px"><h3>Toplumsal göstergeler</h3><div id="social"></div></div>
+  </section>
+  <section class="panel">
+   <h2>Günün gündemi</h2>
+   <div class="notice"><strong id="headline">Bütçe görüşmeleri başladı</strong><p id="story">Hükümet, yeni yıl bütçesini meclise sundu. Harcama öncelikleri tartışılıyor.</p></div>
+   <h3>Hükümet bilgileri</h3>
+   <div class="stat" style="margin-bottom:9px"><div class="label">İktidar partisi</div><div class="value" style="font-size:17px">Cumhuriyetçi Kalkınma Partisi</div><div class="change">Merkez · Sosyal piyasa ekonomisi</div></div>
+   <div class="stat"><div class="label">Meclis desteği</div><div class="value" id="support">54%</div><div class="bar"><div class="fill" id="supportbar" style="width:54%"></div></div></div>
+   <div class="footer-actions"><span class="small">Her tur bir ayı temsil eder.</span><button class="primary" id="next">Sonraki aya geç →</button></div>
+  </section>
+ </div>
+ <div class="columns">
+  <section class="panel"><h2>Politika kararları</h2><p class="small">Bir ayda bir politika uygulayabilirsin. Kararların bütçeyi ve toplumu etkiler.</p><div id="policies"></div></section>
+  <section class="panel"><h2>Ülke raporu</h2><div id="report"></div><h2 style="margin-top:18px">Olay günlüğü</h2><div class="log" id="log"></div></section>
+ </div>
+ <div class="footer-actions"><span class="small">Bu bir erken prototiptir. Değerler oyun amaçlı kurgusaldır.</span><div class="actions"><button id="reset">Oyunu sıfırla</button><button id="election">Seçim simülasyonu</button></div></div>
+</main>
+<div class="modal-back" id="modal"><div class="modal"><h2 id="modal-title">Seçim sonucu</h2><p id="modal-text"></p><button class="primary" id="close">Devam et</button></div></div>
+<script>
+const initial={month:-976,gdp:520,inflation:28.4,unemployment:11.2,debt:48,budget:72,approval:54,education:61,health:58,inequality:42,support:54};
+let s={...initial},used=false;
+const months=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const policies=[
+ {id:"education",name:"Eğitim yatırımı",desc:"Okullara ve mesleki eğitime ek kaynak ayır. Uzun vadede verimliliği artırır.",cost:12,apply(){s.education+=4;s.budget-=12;s.approval+=1.5;}},
+ {id:"health",name:"Sağlık kapasitesini artır",desc:"Hastanelere yatırım yap ve birinci basamak sağlık hizmetlerini güçlendir.",cost:14,apply(){s.health+=5;s.budget-=14;s.approval+=1;}},
+ {id:"tax",name:"Gelir vergisi reformu",desc:"Üst gelir dilimlerinde vergiyi artır. Bütçe geliri ve eşitsizlik üzerinde etkili olur.",cost:-9,apply(){s.budget+=9;s.inequality-=3;s.approval-=1;}},
+ {id:"industry",name:"Üretim teşvik paketi",desc:"Yerli üretime ve teknoloji yatırımlarına destek ver. Büyüme potansiyeli yaratır.",cost:16,apply(){s.budget-=16;s.gdp+=8;s.unemployment-=.6;s.approval+=1;}},
+ {id:"austerity",name:"Kamu harcamalarını kıs",desc:"Bütçe açığını azaltmak için kamu harcamalarını sınırla. Kısa vadede toplumsal tepki doğurabilir.",cost:-11,apply(){s.budget+=11;s.approval-=3;s.unemployment+=.3;}}
+];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function fmt(v,d=1){return v.toFixed(d).replace(".",",")}
+function dateText(){return months[((s.month%12)+12)%12]+" "+(2027+Math.floor(s.month/12))}
+function render(){
+ document.getElementById("date").textContent=dateText();
+ const items=[["GSYİH","₺"+fmt(s.gdp,0)+" milyar","Ekonominin toplam büyüklüğü"],["Enflasyon","%"+fmt(s.inflation),"Yıllık tüketici enflasyonu"],["İşsizlik","%"+fmt(s.unemployment),"İşgücündeki işsiz oranı"],["Kamu borcu","GSYİH'nin %"+fmt(s.debt),"Borç / GSYİH"],["Bütçe rezervi","₺"+fmt(s.budget,0)+" milyar","Kullanılabilir politika alanı"],["Hükümet onayı","%"+fmt(s.approval),"Kamuoyu desteği"]];
+ document.getElementById("stats").innerHTML=items.map((x,i)=>`<div class="stat"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="change">${x[2]}</div></div>`).join("");
+ const social=[["Eğitim endeksi",s.education],["Sağlık endeksi",s.health],["Gelir eşitsizliği",s.inequality]];
+ document.getElementById("social").innerHTML=social.map(x=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${x[0]}</span><b>${fmt(x[1],0)}/100</b></div><div class="bar"><div class="fill" style="width:${clamp(x[1],0,100)}%"></div></div></div>`).join("");
+ document.getElementById("support").textContent=fmt(s.support,0)+"%";document.getElementById("supportbar").style.width=clamp(s.support,0,100)+"%";
+ document.getElementById("policies").innerHTML=policies.map(p=>`<div class="policy"><div class="policy-title"><span>${p.name}</span><span class="cost">${p.cost>=0?"Maliyet":"Gelir"}: ₺${Math.abs(p.cost)} mlr.</span></div><p>${p.desc}</p><button ${used?"disabled":""} onclick="choose('${p.id}')">Uygula</button></div>`).join("");
+ document.getElementById("report").innerHTML=`<div class="notice"><strong>Ekonomik görünüm</strong><p>${s.inflation>25?"Enflasyon hâlâ yüksek. Fiyat istikrarı için güvenilir bir program gerekiyor.":"Enflasyon daha yönetilebilir bir seviyeye yaklaşıyor."} ${s.unemployment>10?"İşsizlik, hükümetin önündeki önemli sorunlardan biri.":"İstihdam görünümü iyileşiyor."}</p></div><div class="small">Eğitim ve sağlık endeksleri 0–100 aralığındadır. Eşitsizlikte düşük değer daha iyidir.</div>`;
+}
+function addLog(t){let el=document.createElement("div");el.className="log-entry";el.textContent=dateText()+" — "+t;document.getElementById("log").prepend(el)}
+function choose(id){if(used)return;let p=policies.find(x=>x.id===id);if(!p)return;if(p.cost>0&&s.budget<p.cost){alert("Bu politika için bütçen yeterli değil.");return;}p.apply();s.approval=clamp(s.approval,0,100);s.education=clamp(s.education,0,100);s.health=clamp(s.health,0,100);s.inequality=clamp(s.inequality,0,100);used=true;addLog(p.name+" uygulandı.");render()}
+function nextMonth(){
+ s.month++;used=false;
+ // Basit prototip ekonomi döngüsü
+ let fiscalPressure=(72-s.budget)*.018;
+ s.inflation=clamp(s.inflation+(s.inflation>20?-.18:-.08)+fiscalPressure+(Math.random()-.5)*.35,1,80);
+ s.gdp+=s.gdp*(0.018/12)+(Math.random()-.45)*1.2;
+ s.unemployment=clamp(s.unemployment-.035+(Math.random()-.5)*.12,2,35);
+ s.debt=clamp(s.debt+(s.budget<45?.35:-.12),10,150);
+ s.budget=clamp(s.budget+5-(s.inflation>25?1.5:0),0,150);
+ s.approval=clamp(s.approval+(s.inflation<20?.25:-.18)+(s.unemployment<8?.1:-.08),5,95);
+ s.support=clamp(s.approval+(Math.random()-.5)*4,5,95);
+ const events=["Merkez Bankası fiyat istikrarı raporunu yayımladı.","İş dünyası temsilcileri yatırım ortamına ilişkin değerlendirme yaptı.","Mecliste bütçe ve kamu hizmetleri tartışıldı.","Sendikalar ücretlerin alım gücünün korunmasını talep etti.","Hükümetin ekonomi programı kamuoyunda tartışılıyor."];
+ document.getElementById("headline").textContent="Yeni ay, yeni gündem";document.getElementById("story").textContent=events[Math.floor(Math.random()*events.length)];
+ addLog("Ay tamamlandı. Ekonomik göstergeler güncellendi.");render();
+}
+function election(){
+ let score=clamp(s.approval+(s.education-60)*.12-(s.inequality-40)*.1-(s.inflation-20)*.18,5,90);
+ let win=score>=50;
+ document.getElementById("modal-title").textContent=win?"Hükümet yeniden seçildi!":"Seçimi muhalefet kazandı";
+ document.getElementById("modal-text").textContent=`Simülasyon sonucu iktidar partisinin tahmini oy oranı %${fmt(score,1)}. Bu sonuç kamuoyu desteği, enflasyon, eğitim ve eşitsizlik göstergelerinden hesaplandı. Bu prototipte seçim sonucu oyunun devamını henüz değiştirmiyor.`;
+ document.getElementById("modal").style.display="flex";
+}
+document.getElementById("next").onclick=nextMonth;
+document.getElementById("reset").onclick=()=>{s={...initial};used=false;document.getElementById("log").innerHTML="";addLog("Yeni oyun başladı.");render()};
+document.getElementById("election").onclick=election;
+document.getElementById("close").onclick=()=>document.getElementById("modal").style.display="none";
+addLog("Yeni hükümet göreve başladı. İlk bütçe dönemi açıldı.");render();
+
+const countries={
+ usa:{name:"Amerika Birleşik Devletleri",short:"ABD",capital:"Washington, D.C.",government:"Federal başkanlık cumhuriyeti",leader:"Harry S. Truman",condition:"Savaşın galiplerinden. Sanayi kapasitesi ve ekonomik gücü çok yüksek; nükleer tekel ve geniş askerî etki alanı bulunuyor."},
+ ussr:{name:"Sovyetler Birliği",short:"SSCB",capital:"Moskova",government:"Tek partili sosyalist devlet",leader:"Josef Stalin",condition:"Doğu Avrupa'da belirleyici nüfuza sahip. Çok büyük kara ordusu var; ülke ağır savaş yıkımı ve yeniden inşa ihtiyacıyla karşı karşıya."},
+ uk:{name:"Birleşik Krallık",short:"Birleşik Krallık",capital:"Londra",government:"Parlamenter anayasal monarşi",leader:"Clement Attlee",condition:"Galip devlet ve geniş denizaşırı imparatorluk. Ancak savaş borçları, ekonomik yorgunluk ve imparatorluğun geleceği önemli sorunlar."},
+ france:{name:"Fransa",short:"Fransa",capital:"Paris",government:"Geçici cumhuriyet hükümeti",leader:"Charles de Gaulle",condition:"İşgalden kurtulmuş, yeniden yapılanıyor. Siyasi kurumlar ve ekonomi yeniden kurulurken sömürge düzeni de baskı altında."},
+ china:{name:"Çin",short:"Çin",capital:"Nankin (hükümet merkezi)",government:"Cumhuriyet; iç savaş yeniden alevleniyor",leader:"Çan Kay-şek",condition:"Japonya'ya karşı savaşın ardından büyük yıkım yaşıyor. Milliyetçiler ve komünistler arasındaki iç savaş ülkenin geleceğini belirleyecek."},
+ turkey:{name:"Türkiye",short:"Türkiye",capital:"Ankara",government:"Çok partili hayata geçiş eşiğinde tek parti cumhuriyeti",leader:"İsmet İnönü",condition:"Savaş boyunca tarafsızlığını korudu. Güvenlik baskısı, ekonomik kıtlıklar ve çok partili hayata geçiş tartışmaları gündemde."}
+};
+let selectedCountry=null;
+function chooseCountry(id){selectedCountry=id;const c=countries[id];document.querySelectorAll(".country-marker").forEach(x=>x.classList.toggle("active",x.dataset.country===id));document.querySelectorAll(".country-choice").forEach(x=>x.classList.toggle("active",x.dataset.country===id));document.querySelectorAll("#historicalMap [data-country]").forEach(x=>x.classList.toggle("selected-country",x.dataset.country===id));document.getElementById("countryDetail").innerHTML=`<h4>${c.name}</h4><p><b>Başkent:</b> ${c.capital}</p><p><b>Yönetim:</b> ${c.government}</p><p><b>Devlet lideri:</b> ${c.leader}</p><p>${c.condition}</p>`;document.getElementById("confirmCountry").disabled=false;}
+const countryList=document.getElementById("countryList");Object.entries(countries).forEach(([id,c])=>{const b=document.createElement("button");b.className="country-choice";b.dataset.country=id;b.innerHTML=`<span>${c.name}</span><small>1945</small>`;b.onclick=()=>chooseCountry(id);countryList.appendChild(b)});
+
+// Tarihsel harita: Thenmap'in 1945 sınır veri tabanından SVG olarak yüklenir.
+// Harita bağlantısı başarısız olursa ülke listesi çalışmaya devam eder.
+const historicalMapUrl="https://api.thenmap.net/v2/world-2/svg/1945-09-02?svg_proj=mercator&svg_width=1200&svg_height=620&svg_props=name";
+const countryAliases={
+ usa:["united states","united states of america","usa","united states (usa)"],
+ ussr:["ussr","soviet union","union of soviet socialist republics","russia (ussr)"],
+ uk:["united kingdom","great britain","united kingdom of great britain and northern ireland"],
+ france:["france"], china:["china","republic of china"], turkey:["turkey","türkiye"]
+};
+function mapCountryKey(raw){
+ const n=(raw||"").toLowerCase().replace(/[_-]/g," ").replace(/\s+/g," ").trim();
+ for(const [id,aliases] of Object.entries(countryAliases)) if(aliases.some(a=>n===a||n.includes(a))) return id;
+ return null;
+}
+function activateHistoricalMap(svgText){
+ const host=document.getElementById("historicalMap");
+ const doc=new DOMParser().parseFromString(svgText,"image/svg+xml");
+ const svg=doc.documentElement;
+ if(!svg || svg.nodeName.toLowerCase()!=="svg" || doc.querySelector("parsererror")) throw new Error("Harita SVG verisi okunamadı.");
+ svg.classList.add("historical-world-svg");
+ svg.removeAttribute("width"); svg.removeAttribute("height");
+ if(!svg.getAttribute("viewBox")) svg.setAttribute("viewBox","0 0 1200 620");
+ const paths=[...svg.querySelectorAll("path,polygon")];
+ paths.forEach(el=>{
+   const raw=el.getAttribute("data-name")||el.getAttribute("name")||el.getAttribute("title")||el.getAttribute("aria-label")||el.id||"";
+   const key=mapCountryKey(raw);
+   if(key){el.dataset.country=key;el.setAttribute("tabindex","0");el.setAttribute("role","button");el.setAttribute("aria-label",countries[key].name);el.addEventListener("click",()=>chooseCountry(key));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseCountry(key)}})}
+ });
+ host.replaceChildren(document.importNode(svg,true));
+ // Imported SVG nodes are rebound after insertion so taps work in all browsers.
+ host.querySelectorAll("[data-country]").forEach(el=>{
+   const key=el.dataset.country;
+   el.addEventListener("click",()=>chooseCountry(key));
+   el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseCountry(key)}});
+ });
+ host.dataset.ready="true";
+}
+fetch(historicalMapUrl,{mode:"cors"}).then(r=>{if(!r.ok)throw new Error("Harita sunucusu yanıt vermedi.");return r.text()}).then(activateHistoricalMap).catch(()=>{
+ const host=document.getElementById("historicalMap");
+ host.innerHTML='<div class="map-error"><b>HARİTA VERİSİNE ULAŞILAMADI</b>İnternet bağlantısı gerekir. Ülke seçimini sağdaki listeden yapabilirsin.<br><small>Kaynak: Thenmap tarihsel dünya sınırları · 2 Eylül 1945</small></div>';
+});
+document.getElementById("startGame").onclick=()=>{document.getElementById("startScreen").style.display="none";document.getElementById("countryScreen").style.display="flex";};
+document.getElementById("backToMenu").onclick=()=>{document.getElementById("countryScreen").style.display="none";document.getElementById("startScreen").style.display="flex"};
+document.getElementById("confirmCountry").onclick=()=>{if(!selectedCountry)return;const c=countries[selectedCountry];document.getElementById("countryScreen").style.display="none";document.querySelector("body > header").style.display="block";document.querySelector("body > main").style.display="block";document.querySelector("body > main .topline .date").textContent="Eylül 1945";document.querySelector("body > main .topline .pill:last-child").textContent=`Ülke: ${c.name} · Başkent: ${c.capital}`;document.querySelector("body > main .grid .panel:nth-child(2) .stat .value").textContent=c.short;document.querySelector("body > main .grid .panel:nth-child(2) .stat .change").textContent=`1945 · ${c.leader}`;document.querySelector("body > main .topline .pill").textContent="Savaş sonrası dönem";document.querySelector("body > main .footer-actions .small").textContent="Her tur bir ayı temsil eder · Başlangıç: Eylül 1945";addLog(`${c.name} seçildi. 2 Eylül 1945 başlangıç senaryosu açıldı.`);};
+document.getElementById("howToPlay").onclick=()=>{
+ document.getElementById("menuInfo").textContent="Her tur bir ayı temsil eder. Politika kararları al, bütçeyi yönet ve halk desteğini koruyarak seçimlere hazırlan.";
+};
+document.getElementById("aboutGame").onclick=()=>{
+ document.getElementById("menuInfo").textContent="COLD DAWN · v0.7 — 1945 tarihsel dünya haritası eklendi.";
+};
+
+</script>
+</body></html>
