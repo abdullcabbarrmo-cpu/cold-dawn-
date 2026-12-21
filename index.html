@@ -299,4 +299,138 @@ document.getElementById("aboutGame").onclick=()=>{
 };
 
 </script>
+
+<style>
+/* COLD DAWN v1.0 MAJOR UPDATE */
+#legacyDashboard{display:none}
+#cdGame{font-family:"Courier New",monospace;color:#211f1a}
+.cd-banner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #a99b7c;background:#eee7d6;padding:10px;margin:10px 0}
+.cd-banner strong{color:#842f28}
+.cd-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}
+.cd-tabs button{font-size:10px;padding:10px 3px;box-shadow:none}
+.cd-tabs button.active{background:#842f28;color:#fff8e9;border-color:#842f28}
+.cd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cd-card{background:#eee8d9;border:1px solid #c7bda9;padding:10px;min-width:0}
+.cd-card small{display:block;color:#655f54;font-size:9px;text-transform:uppercase}
+.cd-card b{display:block;font-size:19px;margin:4px 0;overflow-wrap:anywhere}
+.cd-card span{font-size:10px;color:#655f54}
+.cd-section{border-top:1px solid #b8ad98;margin-top:14px;padding-top:12px}
+.cd-section h3{font-size:13px;margin:0 0 9px;text-transform:uppercase;letter-spacing:.7px}
+.cd-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dotted #b8ad98;font-size:11px}
+.cd-row:last-child{border:0}
+.cd-row span{color:#655f54}
+.cd-action{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #d0c6b2}
+.cd-action div{min-width:0}.cd-action b{font-size:12px}.cd-action p{font-size:10px;color:#655f54;margin:4px 0}
+.cd-action button{font-size:10px;white-space:nowrap;box-shadow:none}
+.cd-action button:disabled{opacity:.4}
+.cd-tag{font-size:9px;padding:3px 6px;border:1px solid #a99b7c;color:#655f54;white-space:nowrap}
+.cd-log{max-height:230px;overflow:auto;font-size:10px}
+.cd-log div{padding:7px 0;border-bottom:1px dotted #b8ad98}
+.cd-positive{color:#3e694d!important}.cd-negative{color:#923d35!important}
+.cd-footer{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.cd-footer button{font-size:10px;box-shadow:none}
+.cd-hidden{display:none!important}
+@media(max-width:600px){.cd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-tabs{grid-template-columns:repeat(3,1fr)}.cd-action{align-items:flex-start}.cd-action button{white-space:normal}}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const data={
+ usa:{name:"Amerika Birleşik Devletleri",capital:"Washington",leader:"Harry S. Truman",pop:139,gdp:228,industry:95,treasury:82,debt:120,army:92,navy:98,air:96,stability:82,legitimacy:78,unemployment:2.5,inflation:2.3,relations:{ussr:-35,uk:85,france:75,china:55,turkey:60}},
+ ussr:{name:"Sovyetler Birliği",capital:"Moskova",leader:"Josef Stalin",pop:170,gdp:110,industry:72,treasury:48,debt:25,army:100,navy:55,air:75,stability:70,legitimacy:80,unemployment:3,inflation:8,relations:{usa:-35,uk:-10,france:20,china:45,turkey:-30}},
+ uk:{name:"Birleşik Krallık",capital:"Londra",leader:"Clement Attlee",pop:49,gdp:95,industry:78,treasury:30,debt:250,army:62,navy:88,air:82,stability:76,legitimacy:85,unemployment:3,inflation:4,relations:{usa:85,ussr:-10,france:65,china:35,turkey:55}},
+ france:{name:"Fransa",capital:"Paris",leader:"Charles de Gaulle",pop:40,gdp:55,industry:48,treasury:24,debt:150,army:40,navy:35,air:30,stability:48,legitimacy:58,unemployment:8,inflation:18,relations:{usa:75,ussr:20,uk:65,china:20,turkey:45}},
+ china:{name:"Çin Cumhuriyeti",capital:"Nankin",leader:"Çan Kay-şek",pop:540,gdp:45,industry:18,treasury:12,debt:35,army:70,navy:15,air:18,stability:30,legitimacy:42,unemployment:12,inflation:35,relations:{usa:55,ussr:45,uk:35,france:20,turkey:30}},
+ turkey:{name:"Türkiye",capital:"Ankara",leader:"İsmet İnönü",pop:19,gdp:12,industry:22,treasury:18,debt:25,army:42,navy:20,air:18,stability:68,legitimacy:72,unemployment:9,inflation:12,relations:{usa:60,ussr:-30,uk:55,france:45,china:30}}
+};
+let country=null,st=null,turn=0,actionsLeft=2,activeTab="overview",events=[],log=[],gameOver=false;
+const labels={usa:"ABD",ussr:"SSCB",uk:"Birleşik Krallık",france:"Fransa",china:"Çin",turkey:"Türkiye"};
+const policies=[
+{id:"industry",name:"Sanayileşme programı",cost:9,desc:"Sanayi kapasitesini ve uzun vadeli üretimi artırır.",fn:()=>{st.industry+=5;st.gdp+=1.5;st.treasury-=9;st.stability+=1}},
+{id:"welfare",name:"Sosyal yardım paketi",cost:7,desc:"Halkın yaşam koşullarını iyileştirir, istikrarı destekler.",fn:()=>{st.stability+=5;st.legitimacy+=3;st.treasury-=7}},
+{id:"education",name:"Ulusal eğitim seferberliği",cost:8,desc:"Eğitim ve beşerî sermayeye yatırım yapar.",fn:()=>{st.industry+=2;st.gdp+=.7;st.legitimacy+=3;st.treasury-=8}},
+{id:"military",name:"Askerî modernizasyon",cost:10,desc:"Kara, hava ve deniz kuvvetlerini kademeli güçlendirir.",fn:()=>{st.army+=4;st.air+=2;st.navy+=2;st.treasury-=10}},
+{id:"tax",name:"Vergi reformu",cost:-6,desc:"Kısa vadede gelir sağlar; halk desteğini bir miktar zorlayabilir.",fn:()=>{st.treasury+=6;st.stability-=2;st.legitimacy-=1}},
+{id:"currency",name:"Para istikrarı programı",cost:5,desc:"Enflasyonu düşürmeyi hedefler; büyümeyi kısa süreli yavaşlatır.",fn:()=>{st.inflation=Math.max(1,st.inflation-3);st.gdp-=.3;st.treasury-=5}}
+];
+function monthName(){return ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"][turn%12]}
+function year(){return 1945+Math.floor((8+turn)/12)}
+function date(){return monthName()+" "+year()}
+function n(v,d=1){return Number(v).toFixed(d).replace(".",",")}
+function clamp(v,a=0,b=100){return Math.max(a,Math.min(b,v))}
+function addLog(t){log.unshift(date()+" — "+t);log=log.slice(0,35)}
+function setupGame(id){
+ country=id;const c=data[id];st={...c,relations:{...c.relations},name:c.name};turn=0;actionsLeft=2;events=[];log=[];gameOver=false;
+ $("countryScreen").style.display="none";$("startScreen").style.display="none";
+ document.querySelector("body > header").style.display="block";
+ document.querySelector("body > main").style.display="block";
+ document.querySelector("body > main .grid").style.display="none";
+ document.querySelector("body > main .columns").style.display="none";
+ document.querySelector("body > main > .footer-actions").style.display="none";
+ const old=$("cdGame");if(old)old.remove();
+ const root=document.createElement("section");root.id="cdGame";root.innerHTML='<div class="cd-banner"><div><strong id="cdCountry"></strong><div id="cdMeta" style="font-size:10px;color:#655f54;margin-top:4px"></div></div><div><strong id="cdDate"></strong><div id="cdActions" style="font-size:10px;color:#655f54;margin-top:4px"></div></div></div><nav class="cd-tabs" id="cdTabs"></nav><div id="cdContent"></div><div class="cd-footer"><button id="cdNext" class="primary">SONRAKİ AYA GEÇ →</button><button id="cdSave">OYUNU KAYDET</button><button id="cdLoad">KAYDI YÜKLE</button><button id="cdMenu">ANA MENÜ</button></div>';
+ $("date").parentElement.insertAdjacentElement("afterend",root);
+ $("cdNext").onclick=nextTurn;$("cdSave").onclick=save;$("cdLoad").onclick=load;$("cdMenu").onclick=()=>{if(confirm("Ana menüye dönülsün mü? Son kaydedilmeyen ilerleme kaybolabilir.")){location.reload()}};
+ addLog("1945 başlangıç senaryosu açıldı. Devlet yönetimi devralındı.");
+ render();
+}
+const tabs=[["overview","GENEL BAKIŞ"],["economy","EKONOMİ"],["politics","İÇ SİYASET"],["military","ORDU"],["diplomacy","DİPLOMASİ"]];
+function render(){
+ $("cdCountry").textContent=st.name.toLocaleUpperCase("tr-TR");
+ $("cdMeta").textContent="BAŞKENT: "+st.capital+" · DEVLET LİDERİ: "+st.leader;
+ $("cdDate").textContent=date()+" · 1945 SENARYOSU";
+ $("cdActions").textContent="BU AY KALAN KARAR: "+actionsLeft+"/2";
+ $("cdTabs").innerHTML=tabs.map(([id,t])=>'<button data-tab="'+id+'" class="'+(activeTab===id?"active":"")+'">'+t+'</button>').join("");
+ $("cdTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
+ let html="";
+ if(activeTab==="overview"){
+ html='<div class="cd-grid">'+card("GSYİH","$"+n(st.gdp,1)+" mlr","Tahmini tarihsel oyun değeri")+card("NÜFUS",n(st.pop,0)+" milyon","1945 başlangıç tahmini")+card("HAZİNE","$"+n(st.treasury,1)+" mlr","Kullanılabilir kaynak")+card("İSTİKRAR",n(st.stability,0)+"/100","İç düzen")+card("MEŞRUİYET",n(st.legitimacy,0)+"/100","Yönetimin siyasi desteği")+card("SANAYİ",n(st.industry,0)+"/100","Üretim kapasitesi")+'</div><div class="cd-section"><h3>Devlet raporu</h3>'+row("Devlet lideri",st.leader)+row("Başkent",st.capital)+row("İşsizlik","%"+n(st.unemployment))+row("Enflasyon","%"+n(st.inflation))+row("Kamu borcu / GSYİH","%"+n(st.debt))+row("Kara kuvvetleri",n(st.army,0)+"/100")+'</div><div class="cd-section"><h3>Son gelişmeler</h3><div class="cd-log">'+log.slice(0,7).map(x=>"<div>"+x+"</div>").join("")+'</div></div>';
+ }else if(activeTab==="economy"){
+ html='<div class="cd-grid">'+card("GSYİH","$"+n(st.gdp,1)+" mlr","Ekonomik büyüklük")+card("HAZİNE","$"+n(st.treasury,1)+" mlr","Devletin kullanılabilir kaynağı")+card("BORÇ","%"+n(st.debt),"Borç / GSYİH")+card("ENFLASYON","%"+n(st.inflation),"Yıllık fiyat artışı")+card("İŞSİZLİK","%"+n(st.unemployment),"İşgücü")+card("SANAYİ",n(st.industry,0)+"/100","Sanayi kapasitesi")+'</div><div class="cd-section"><h3>Ekonomi politikaları</h3>'+policies.filter(p=>["industry","tax","currency"].includes(p.id)).map(policyHtml).join("")+'</div>';
+ }else if(activeTab==="politics"){
+ html='<div class="cd-grid">'+card("İSTİKRAR",n(st.stability,0)+"/100","Ülke içi düzen")+card("MEŞRUİYET",n(st.legitimacy,0)+"/100","Hükümetin kabulü")+card("HALK DESTEĞİ",n(clamp((st.stability+st.legitimacy)/2),0)+"/100","Birleşik siyasi gösterge")+'</div><div class="cd-section"><h3>İç politika kararları</h3>'+policies.filter(p=>["welfare","education","tax"].includes(p.id)).map(policyHtml).join("")+'</div><div class="cd-section"><h3>Siyasi durum</h3>'+row("Rejim istikrarı",st.stability>70?"Görece sağlam":st.stability>40?"Kırılgan":"Kriz riski yüksek")+row("Yönetim meşruiyeti",st.legitimacy>70?"Güçlü":st.legitimacy>40?"Tartışmalı":"Ciddi meşruiyet sorunu")+'</div>';
+ }else if(activeTab==="military"){
+ html='<div class="cd-grid">'+card("KARA",n(st.army,0)+"/100","Kara kuvvetleri")+card("DENİZ",n(st.navy,0)+"/100","Deniz kuvvetleri")+card("HAVA",n(st.air,0)+"/100","Hava kuvvetleri")+'</div><div class="cd-section"><h3>Askerî doktrin</h3><p style="font-size:11px;color:#655f54">Askerî güç değerleri karşılaştırmalı oyun göstergeleridir; gerçek birlik sayısı değildir. Modernizasyon bütçe gerektirir.</p>'+policyHtml(policies.find(p=>p.id==="military"))+'</div>';
+ }else{
+ html='<div class="cd-section"><h3>Uluslararası ilişkiler</h3><p style="font-size:10px;color:#655f54">İlişkiler -100 ile +100 arasındadır. Diplomatik temas için ayda bir karar harcanır.</p>'+Object.keys(labels).filter(k=>k!==country).map(k=>{let v=st.relations[k]??0;return '<div class="cd-action"><div><b>'+labels[k]+'</b><p>İlişki düzeyi: '+n(v,0)+'</p></div><span class="cd-tag">'+(v>50?"Yakın":v>10?"Olumlu":v>-20?"Mesafeli":"Gergin")+'</span><button data-dip="'+k+'" '+(actionsLeft<=0?"disabled":"")+'>Görüşme yap</button></div>'}).join("")+'</div><div class="cd-section"><h3>Dış politika notu</h3><p style="font-size:11px;color:#655f54">1945 dünyası savaş sonrası güç dengelerinin yeniden kurulduğu bir dönemdir. Diplomatik tercihler ilerleyen aylarda yeni fırsatlar ve riskler doğuracaktır.</p></div>';
+ }
+ $("cdContent").innerHTML=html;
+ $("cdContent").querySelectorAll("[data-policy]").forEach(b=>b.onclick=()=>applyPolicy(b.dataset.policy));
+ $("cdContent").querySelectorAll("[data-dip]").forEach(b=>b.onclick=()=>diplomacy(b.dataset.dip));
+ $("cdNext").disabled=gameOver;
+}
+function card(a,b,c){return '<div class="cd-card"><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>'}
+function row(a,b){return '<div class="cd-row"><span>'+a+'</span><b>'+b+'</b></div>'}
+function policyHtml(p){return '<div class="cd-action"><div><b>'+p.name+'</b><p>'+p.desc+'</p><span class="cd-tag">'+(p.cost>0?"Maliyet: $"+p.cost+" mlr.":"Gelir: $"+Math.abs(p.cost)+" mlr.")+'</span></div><button data-policy="'+p.id+'" '+(actionsLeft<=0||(p.cost>0&&st.treasury<p.cost)?"disabled":"")+'>UYGULA</button></div>'}
+function applyPolicy(id){if(actionsLeft<=0)return;let p=policies.find(x=>x.id===id);if(!p|| (p.cost>0&&st.treasury<p.cost))return;p.fn();actionsLeft--;st.stability=clamp(st.stability);st.legitimacy=clamp(st.legitimacy);st.industry=clamp(st.industry);st.army=clamp(st.army);st.air=clamp(st.air);st.navy=clamp(st.navy);addLog(p.name+" uygulandı.");render()}
+function diplomacy(id){if(actionsLeft<=0)return;st.relations[id]=clamp(st.relations[id]+12,-100,100);actionsLeft--;addLog(labels[id]+" ile diplomatik görüşme yapıldı. İlişkiler iyileşti.");render()}
+function nextTurn(){
+ if(gameOver)return;
+ turn++;actionsLeft=2;
+ const growth=(st.industry/100)*.32+(Math.random()-.42)*.22;
+ st.gdp=Math.max(1,st.gdp*(1+growth/100));
+ st.inflation=clamp(st.inflation+(st.treasury<8?1.2:-.12)+(Math.random()-.5)*.7,0,150);
+ st.unemployment=clamp(st.unemployment+(st.industry>50?-.08:.03)+(Math.random()-.5)*.18,1,40);
+ st.treasury=clamp(st.treasury+st.gdp*.012-(st.army+st.navy+st.air)*.012-(st.inflation>20?1:0),0,999);
+ st.debt=clamp(st.debt+(st.treasury<5?1.1:-.12),0,500);
+ st.stability=clamp(st.stability+(st.inflation>25?-1.1:.15)+(st.unemployment>15?-.4:0)+(Math.random()-.5)*1.2);
+ st.legitimacy=clamp(st.legitimacy+(st.stability>60?.1:-.5)+(Math.random()-.5)*.8);
+ const pool=[
+ ["Savaş sonrası yeniden inşa","Altyapı ve konut ihtiyacı hükümetin gündeminde.",()=>{st.treasury-=2;st.stability+=1}],
+ ["İşçi talepleri","Sendikalar ücret ve çalışma koşullarında iyileştirme istedi.",()=>{st.stability-=1;st.legitimacy+=1}],
+ ["Ticaret fırsatı","Yeni ticaret bağlantıları ekonomik hareketliliği artırdı.",()=>{st.gdp+=.6;st.treasury+=1}],
+ ["Sınır güvenliği gündemi","Genelkurmay sınır güvenliği ve savunma hazırlıklarını gözden geçirdi.",()=>{st.treasury-=1;st.army+=.3}],
+ ["Bütçe tartışmaları","Mecliste kamu harcamaları ve gelir kaynakları tartışıldı.",()=>{st.legitimacy+=(Math.random()-.5)*2}],
+ ["Fiyat baskısı","Temel tüketim mallarındaki fiyat artışı kamuoyunda kaygı yarattı.",()=>{st.inflation+=.8;st.stability-=.5}]
+ ];
+ let ev=pool[Math.floor(Math.random()*pool.length)];ev[2]();events.unshift({date:date(),title:ev[0],text:ev[1]});addLog(ev[0]+": "+ev[1]);
+ if(st.stability<10||st.legitimacy<10){gameOver=true;addLog("Devlet yönetiminde ağır siyasi kriz: istikrar veya meşruiyet kritik seviyeye düştü.");}
+ render();
+}
+function save(){let payload={country,st,turn,actionsLeft,events,log,gameOver};localStorage.setItem("coldDawnSaveV1",JSON.stringify(payload));alert("Oyun bu cihazın tarayıcısına kaydedildi.");}
+function load(){let raw=localStorage.getItem("coldDawnSaveV1");if(!raw){alert("Bu cihazda kayıt bulunamadı.");return}try{let p=JSON.parse(raw);country=p.country;st=p.st;turn=p.turn;actionsLeft=p.actionsLeft;events=p.events||[];log=p.log||[];gameOver=!!p.gameOver;activeTab="overview";render();alert("Kayıt yüklendi.");}catch(e){alert("Kayıt okunamadı.");}}
+$("confirmCountry").onclick=()=>{if(selectedCountry)setupGame(selectedCountry)};
+})();
+</script>
+
 </body></html>
